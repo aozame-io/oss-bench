@@ -44,7 +44,7 @@ On GitHub, start them by hand from [Actions](https://github.com/aozame-io/oss-be
 - **Everything runs twice**: where the two medians are further apart than the spread within one run (the interquartile range) or 1%, whichever is larger, the table says そろわない (did not repeat) and shows both medians instead of one number. Which side is smaller is still stated when every run of one is clear of every run of the other. A difference from okeru counts only where the middle halves do not overlap in either run.
 - **The conditions are kept**: the results hold the computer, the system, its web view, the versions of the tools and every measured value.
 
-The web view comes with the system and changes with it, so it cannot be pinned. To compare the results of two days, this shows what differs in the conditions, and whether the numbers agree:
+The web view comes with the system and changes with it, so it cannot be pinned. To compare the results of two days, this shows what differs in the conditions, whether the numbers agree, and whether okeru is still on the same side of each tool:
 
 ```sh
 mise run compare before.json after.json

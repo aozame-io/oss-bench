@@ -3,9 +3,9 @@ import { mkdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import type { Values } from '../shared/rounds';
+import { familyOf, type Process } from './family';
 import { OUT } from './pages';
 
-type Process = { id: number; parent: number; name: string };
 async function processes(): Promise<Process[]> {
   if (process.platform === 'win32') {
     const text =
@@ -21,18 +21,6 @@ async function processes(): Promise<Process[]> {
       const [, id, parent, name] = /^\s*(\d+)\s+(\d+)\s+(.*)$/u.exec(line) ?? [];
       return { id: Number(id), parent: Number(parent), name: name ?? '' };
     });
-}
-/** そのプログラムと、そこから出たもの全部。Mac の WebView は親が違うので、開く前には無かったものを数える */
-function familyOf(root: number, all: Process[], before: ReadonlySet<number>): number[] {
-  const under = (id: number): number[] => [
-    id,
-    ...all.filter(({ parent }) => parent === id).flatMap((one) => under(one.id)),
-  ];
-  const web =
-    process.platform === 'darwin'
-      ? all.filter(({ id, name }) => name.includes('com.apple.WebKit') && !before.has(id))
-      : [];
-  return [...new Set([...under(root), ...web.map(({ id }) => id)])];
 }
 /** 使っているメモリ（MB）。ほかと分け合う分は、Linux では人数で割り、Mac と Windows では入れない */
 async function memoryOf(ids: number[]): Promise<number> {
