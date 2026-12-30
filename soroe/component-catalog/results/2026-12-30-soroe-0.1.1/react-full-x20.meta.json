@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-30T14:10:28Z",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "memGB": 16,
+  "platform": "linux-x64",
+  "bun": "1.5.0",
+  "node": "v22.24.0",
+  "rounds": 5,
+  "devRounds": 3,
+  "versions": {
+    "soroe": "0.1.1",
+    "storybook": "11.1.2"
+  }
+}

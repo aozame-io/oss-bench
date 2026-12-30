@@ -1,0 +1,174 @@
+{
+  "base": {
+    "npm_ms": {
+      "median": 3703.9,
+      "min": 3499.1,
+      "max": 4227.6,
+      "samples": [
+        4227.6,
+        3703.9,
+        3499.1
+      ]
+    },
+    "bun_ms": {
+      "median": 515.7,
+      "min": 487.9,
+      "max": 574.5,
+      "samples": [
+        574.5,
+        487.9,
+        515.7
+      ]
+    },
+    "packages": 57,
+    "node_modules_bytes": 27648025
+  },
+  "soroe": {
+    "npm_ms": {
+      "median": 10927.2,
+      "min": 10706.1,
+      "max": 15714.7,
+      "samples": [
+        10927.2,
+        10706.1,
+        15714.7
+      ]
+    },
+    "bun_ms": {
+      "median": 517,
+      "min": 490.4,
+      "max": 628.4,
+      "samples": [
+        517,
+        490.4,
+        628.4
+      ]
+    },
+    "packages": 58,
+    "node_modules_bytes": 34491174,
+    "without_bun": {
+      "first_command_ms": 2411.8826039999985,
+      "downloaded_bytes": 159201928
+    }
+  },
+  "storybook": {
+    "npm_ms": {
+      "median": 12601.6,
+      "min": 12536.7,
+      "max": 12661.3,
+      "samples": [
+        12661.3,
+        12536.7,
+        12601.6
+      ]
+    },
+    "bun_ms": {
+      "median": 764.9,
+      "min": 616.8,
+      "max": 875.9,
+      "samples": [
+        616.8,
+        875.9,
+        764.9
+      ]
+    },
+    "packages": 99,
+    "node_modules_bytes": 147537086
+  },
+  "storybook-rsbuild": {
+    "npm_ms": {
+      "median": 13515.4,
+      "min": 12675.3,
+      "max": 14011.4,
+      "samples": [
+        12675.3,
+        13515.4,
+        14011.4
+      ]
+    },
+    "bun_ms": {
+      "median": 1143.5,
+      "min": 952,
+      "max": 1288.4,
+      "samples": [
+        1143.5,
+        952,
+        1288.4
+      ]
+    },
+    "packages": 223,
+    "node_modules_bytes": 183563809
+  },
+  "ladle": {
+    "npm_ms": {
+      "median": 15870.5,
+      "min": 15520.5,
+      "max": 16171.7,
+      "samples": [
+        15520.5,
+        15870.5,
+        16171.7
+      ]
+    },
+    "bun_ms": {
+      "median": 1003.5,
+      "min": 845.7,
+      "max": 1148.7,
+      "samples": [
+        1003.5,
+        845.7,
+        1148.7
+      ]
+    },
+    "packages": 421,
+    "node_modules_bytes": 85850229
+  },
+  "storylite": {
+    "npm_ms": {
+      "median": 8754.7,
+      "min": 8700.9,
+      "max": 8773,
+      "samples": [
+        8773,
+        8754.7,
+        8700.9
+      ]
+    },
+    "bun_ms": {
+      "median": 752.2,
+      "min": 703.7,
+      "max": 950.1,
+      "samples": [
+        950.1,
+        752.2,
+        703.7
+      ]
+    },
+    "packages": 108,
+    "node_modules_bytes": 76944630
+  },
+  "openstory": {
+    "npm_ms": {
+      "median": 10690.7,
+      "min": 10469.9,
+      "max": 11201.6,
+      "samples": [
+        11201.6,
+        10690.7,
+        10469.9
+      ]
+    },
+    "bun_ms": {
+      "median": 618.5,
+      "min": 574.3,
+      "max": 2211.7,
+      "samples": [
+        618.5,
+        574.3,
+        2211.7
+      ]
+    },
+    "packages": 141,
+    "node_modules_bytes": 69720657
+  }
+}

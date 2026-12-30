@@ -1,0 +1,86 @@
+{
+  "soroe": {
+    "first_story_ms": {
+      "median": 781.9,
+      "min": 758.4,
+      "max": 814.2,
+      "samples": [
+        758.4,
+        781.9,
+        814.2
+      ]
+    },
+    "gzip_bytes": 482535,
+    "requests": 11
+  },
+  "storybook": {
+    "first_story_ms": {
+      "median": 1965.9,
+      "min": 1960.8,
+      "max": 1976.6,
+      "samples": [
+        1965.9,
+        1976.6,
+        1960.8
+      ]
+    },
+    "gzip_bytes": 1484505,
+    "requests": 67
+  },
+  "storybook-rsbuild": {
+    "first_story_ms": {
+      "median": 2275.4,
+      "min": 2248.4,
+      "max": 2284.6,
+      "samples": [
+        2275.4,
+        2248.4,
+        2284.6
+      ]
+    },
+    "gzip_bytes": 1664450,
+    "requests": 80
+  },
+  "ladle": {
+    "first_story_ms": {
+      "median": 621.1,
+      "min": 619.9,
+      "max": 631.3,
+      "samples": [
+        631.3,
+        619.9,
+        621.1
+      ]
+    },
+    "gzip_bytes": 155995,
+    "requests": 8
+  },
+  "storylite": {
+    "first_story_ms": {
+      "median": 607.6,
+      "min": 595.2,
+      "max": 610.6,
+      "samples": [
+        607.6,
+        610.6,
+        595.2
+      ]
+    },
+    "gzip_bytes": 322079,
+    "requests": 7
+  },
+  "openstory": {
+    "first_story_ms": {
+      "median": 728.7,
+      "min": 719,
+      "max": 740.7,
+      "samples": [
+        740.7,
+        728.7,
+        719
+      ]
+    },
+    "gzip_bytes": 263370,
+    "requests": 15
+  }
+}

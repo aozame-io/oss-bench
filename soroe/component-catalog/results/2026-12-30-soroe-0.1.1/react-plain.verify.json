@@ -1,0 +1,38 @@
+{
+  "soroe": {
+    "stories": 45,
+    "checked": 45,
+    "rendered": 45,
+    "failed": []
+  },
+  "storybook": {
+    "stories": 45,
+    "checked": 45,
+    "rendered": 45,
+    "failed": []
+  },
+  "storybook-rsbuild": {
+    "stories": 45,
+    "checked": 45,
+    "rendered": 45,
+    "failed": []
+  },
+  "ladle": {
+    "stories": 45,
+    "checked": 45,
+    "rendered": 45,
+    "failed": []
+  },
+  "storylite": {
+    "stories": 45,
+    "checked": 45,
+    "rendered": 45,
+    "failed": []
+  },
+  "openstory": {
+    "stories": 45,
+    "checked": 45,
+    "rendered": 45,
+    "failed": []
+  }
+}

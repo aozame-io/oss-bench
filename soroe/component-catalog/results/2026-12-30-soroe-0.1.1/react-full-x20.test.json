@@ -1,0 +1,48 @@
+{
+  "soroe": {
+    "ms": {
+      "median": 13049.3,
+      "min": 12654.8,
+      "max": 13511.1,
+      "samples": [
+        13511.1,
+        12654.8,
+        13049.3
+      ]
+    },
+    "cpu_ms": {
+      "median": 1855,
+      "min": 1785.5,
+      "max": 1960.5,
+      "samples": [
+        1960.5,
+        1785.5,
+        1855
+      ]
+    },
+    "summary": "◆ soroe 900 passed, 0 failed"
+  },
+  "storybook": {
+    "ms": {
+      "median": 63927.5,
+      "min": 63010.3,
+      "max": 66958,
+      "samples": [
+        63010.3,
+        63927.5,
+        66958
+      ]
+    },
+    "cpu_ms": {
+      "median": 67637.2,
+      "min": 66289.7,
+      "max": 70254.4,
+      "samples": [
+        66289.7,
+        67637.2,
+        70254.4
+      ]
+    },
+    "summary": "Test Files  200 passed (200) |       Tests  900 passed (900)"
+  }
+}

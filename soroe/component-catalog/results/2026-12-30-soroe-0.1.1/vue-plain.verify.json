@@ -1,0 +1,20 @@
+{
+  "soroe": {
+    "stories": 45,
+    "checked": 45,
+    "rendered": 45,
+    "failed": []
+  },
+  "storybook": {
+    "stories": 45,
+    "checked": 45,
+    "rendered": 45,
+    "failed": []
+  },
+  "histoire": {
+    "stories": 45,
+    "checked": 45,
+    "rendered": 45,
+    "failed": []
+  }
+}
