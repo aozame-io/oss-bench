@@ -1,0 +1,54 @@
+# okeru とほかのツールの比較。入口はこのフォルダーでの `mise run <タスク>`。
+# ここの版を変えると、前の結果とは比べられなくなる
+min_version = "2026.12.13"
+
+[tools]
+bun = "1.5.0"
+rust = "1.100.1"
+
+[tasks.setup]
+description = "依存関係を、ロックファイルのとおりに入れる"
+run = [
+  "bun ci",
+  "bun ci --cwd pwa/app",
+  "bun ci --cwd mobile/apps/okeru",
+  "bun ci --cwd mobile/apps/capacitor",
+  "bun ci --cwd webview/apps/okeru",
+  "bun ci --cwd webview/apps/tauri",
+  "bun ci --cwd webview/apps/electron",
+]
+
+[tasks.webview]
+description = "@okeru/webview を Tauri・Electron と比べる。結果は results/webview/（--quick で、動くかどうかだけを見る）"
+depends = ["setup"]
+run = "bun webview/run.ts"
+
+[tasks.pwa]
+description = "@okeru/pwa を vite-plugin-pwa・Serwist と比べる。結果は results/pwa/（--quick で、動くかどうかだけを見る）"
+depends = ["setup"]
+run = "bun pwa/run.ts"
+
+[tasks.mobile]
+description = "@okeru/mobile を Capacitor と比べる（Android。エミュレーターを先に起動しておく）。結果は results/mobile/"
+depends = ["setup"]
+run = "bun mobile/run.ts"
+
+[tasks.compare]
+description = "2 つの結果のファイルを比べて、同じ数字が出たかを見る（引数: 前.json 後.json）"
+depends = ["setup"]
+run = "bun shared/compare.ts"
+
+[tasks.check]
+description = "整形・lint・型・試験"
+depends = ["setup"]
+run = [
+  "bun fmt --no-script --check .",
+  "bun lint --no-script --type-aware --max-warnings=0",
+  "bun check",
+  "bun test shared",
+]
+
+[tasks.fmt]
+description = "整形し、lint で直せるものを直す"
+depends = ["setup"]
+run = ["bun fmt --no-script .", "bun lint --no-script --type-aware --fix"]

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  // 決まりは @aozame/dev-tools（aozame-io のリポジトリで共通）
+  "extends": "@aozame/dev-tools/tsconfig.json",
+  "include": ["shared", "webview", "pwa", "mobile", "*.ts"],
+  "exclude": ["**/node_modules", "**/out"]
+}

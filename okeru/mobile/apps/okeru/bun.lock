@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "bench-mobile-okeru",
+      "dependencies": {
+        "@okeru/mobile": "0.2.0-alpha.5",
+      },
+    },
+  },
+  "packages": {
+    "@okeru/mobile": ["@okeru/mobile@0.2.0-alpha.5", "", { "bin": { "okeru-mobile": "dist/cli.js" } }, "sha512-YJf52Jjol59RqKH2RMbACHPUCoIWMWTo0yQBN/kWEDof2cuFj+3ThRmi+zSdq5KLErZuXjX0WtJz5r2zFLYE4w=="],
+  }
+}

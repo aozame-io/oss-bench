@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "bench-okeru",
+      "dependencies": {
+        "@okeru/webview": "0.2.0-alpha.5",
+      },
+    },
+  },
+  "packages": {
+    "@okeru/webview": ["@okeru/webview@0.2.0-alpha.5", "", { "bin": { "okeru-webview": "dist/cli.js" } }, "sha512-fFHrSnHmOIPgaOYZigzEJTZeH8LITe9HKiu+oqe/vtLWl38IjfDVLxrIKNW9sBBLzYJ1j0MLYR4NZR9MweEw9g=="],
+  }
+}
