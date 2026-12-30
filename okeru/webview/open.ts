@@ -1,5 +1,5 @@
 /** 1 回だけ開いて、画面が書いてくる時刻と速さ、使っているメモリーを読む */
-import { mkdir } from 'node:fs/promises';
+import { mkdir, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import type { Values } from '../shared/rounds';
@@ -70,6 +70,21 @@ async function memoryOf(ids: number[]): Promise<number> {
   );
 }
 
+/**
+ * 画面が最後に書く結果。まだなら空。
+ * 測っている間に同じファイルを開くと、読み書きの数字が乱れ、Windows では画面が書けなくなる。
+ * 結果は小さい JSON なので、大きさだけを見て、測るためのファイル（1 KB と 64 MB）は開かない
+ */
+async function saidIn(path: string): Promise<string> {
+  try {
+    const { size } = await stat(path);
+    if (size < 3 || size === 1024 || size > 64 * 1024) return '';
+    return await Bun.file(path).text();
+  } catch {
+    return '';
+  }
+}
+
 /** root では、Chromium は守りを切らないと開かない。CI と普通のパソコンでは切らない */
 export const NO_SANDBOX = process.platform === 'linux' && process.getuid?.() === 0;
 
@@ -101,10 +116,8 @@ export async function open(
           `${name} closed (${String(app.exitCode ?? app.signalCode)}): ${await wrong}`,
         );
       if (Date.now() > end) throw new Error(`${name} wrote nothing: ${text.slice(0, 80)}`);
-      await Bun.sleep(50);
-      text = await Bun.file(path)
-        .text()
-        .catch(() => '');
+      await Bun.sleep(kind === 'files' ? 500 : 50);
+      text = await saidIn(path);
     }
     const { error, script, painted, ...files } = JSON.parse(text) as Record<string, number> & {
       error?: string;

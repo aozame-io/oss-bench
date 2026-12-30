@@ -126,6 +126,11 @@ async function sizes(name: string, what: 'bare' | 'page'): Promise<Values> {
     [`${what}Installed`]: (await tool.installed()) / MB,
   };
 }
+/** 途中で止まっても、そこまでの値が記録に残るように */
+function sofar(samples: Samples): Samples {
+  say(`  ${JSON.stringify(samples)}`);
+  return samples;
+}
 async function once(run: number): Promise<Samples> {
   const step = (text: string): void => {
     say(`${String(run)}/${String(times.runs)} 回目: ${text}`);
@@ -154,8 +159,9 @@ async function once(run: number): Promise<Samples> {
   ) as Record<string, string>;
   const opened = (kind: 'start' | 'memory' | 'files', many: number): Promise<Samples> => {
     step({ start: '開く', memory: 'メモリー', files: 'ファイルの読み書き' }[kind]);
-    return rounds(names, many, 1, (name) => open(name, programs[name] ?? '', kind));
+    return rounds(names, many, 1, (name) => open(name, programs[name] ?? '', kind)).then(sofar);
   };
+  sofar({ ...small, ...again, ...large });
   const start = await opened('start', times.start);
   const memory = await opened('memory', times.memory);
   const files = await opened('files', times.files);
