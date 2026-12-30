@@ -1,0 +1,34 @@
+{
+  "extends": ["./node_modules/@aozame/dev-tools/oxlint.json"],
+  "options": { "reportUnusedDisableDirectives": "error" },
+  "ignorePatterns": [".build", "results"],
+  "overrides": [
+    {
+      // Commands, and what they read from JSON that they wrote themselves
+      "files": ["src/**/*.ts", "tests/**"],
+      "rules": {
+        "no-console": "off",
+        "node/no-sync": "off",
+        "typescript/no-unsafe-type-assertion": "off"
+      }
+    },
+    {
+      // Small screens that only the measurements open: nobody edits them with a hot reload
+      "files": ["src/**/*.tsx"],
+      "rules": {
+        "import/no-unassigned-import": "off",
+        "jsx-a11y/label-has-associated-control": "off",
+        "jsx-a11y/role-has-required-aria-props": "off",
+        "node/no-sync": "off",
+        "react/function-component-definition": "off",
+        "react/only-export-components": "off",
+        "typescript/no-unsafe-type-assertion": "off"
+      }
+    },
+    {
+      // A file with an import would no longer declare `#kinds` for all
+      "files": ["src/shared/modules.d.ts"],
+      "rules": { "typescript/consistent-type-imports": "off" }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+# najimu/ だけを見る。ほかのフォルダーは、それぞれのワークフローで
+name: Najimu
+
+on:
+  pull_request:
+    paths: [najimu/**, .github/workflows/najimu.yml]
+  schedule:
+    # 毎週月曜の 12:23（日本時間）
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      latest:
+        description: Move every library to its newest version first
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: najimu
+
+jobs:
+  check:
+    name: Check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.13
+          working_directory: najimu
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      # 数字は見ない。どの画面も今も動くかだけを確かめる
+      - run: bun run bench:quick
+
+  bench:
+    name: Bench
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.13
+          working_directory: najimu
+      - run: bun install --frozen-lockfile
+      - name: Newest versions
+        if: github.event_name == 'schedule' || inputs.latest
+        run: bun run latest
+      - run: bun run bench
+      - name: Summary
+        run: cat results/README.md >> "$GITHUB_STEP_SUMMARY"
