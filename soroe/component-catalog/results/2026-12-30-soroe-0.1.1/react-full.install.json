@@ -1,0 +1,78 @@
+{
+  "base": {
+    "npm_ms": {
+      "median": 3819.9,
+      "min": 3630,
+      "max": 3936.4,
+      "samples": [
+        3936.4,
+        3630,
+        3819.9
+      ]
+    },
+    "bun_ms": {
+      "median": 499.4,
+      "min": 409.8,
+      "max": 511.5,
+      "samples": [
+        499.4,
+        409.8,
+        511.5
+      ]
+    },
+    "packages": 57,
+    "node_modules_bytes": 27648025
+  },
+  "soroe": {
+    "npm_ms": {
+      "median": 11530.7,
+      "min": 11352.3,
+      "max": 11764.6,
+      "samples": [
+        11530.7,
+        11764.6,
+        11352.3
+      ]
+    },
+    "bun_ms": {
+      "median": 582.9,
+      "min": 502.2,
+      "max": 695,
+      "samples": [
+        582.9,
+        695,
+        502.2
+      ]
+    },
+    "packages": 60,
+    "node_modules_bytes": 37941570,
+    "without_bun": {
+      "first_command_ms": 2637.0976670000236,
+      "downloaded_bytes": 159201928
+    }
+  },
+  "storybook": {
+    "npm_ms": {
+      "median": 17114.5,
+      "min": 16917.5,
+      "max": 18166.7,
+      "samples": [
+        18166.7,
+        16917.5,
+        17114.5
+      ]
+    },
+    "bun_ms": {
+      "median": 751.3,
+      "min": 744.8,
+      "max": 821.8,
+      "samples": [
+        744.8,
+        751.3,
+        821.8
+      ]
+    },
+    "packages": 139,
+    "node_modules_bytes": 178116718
+  }
+}

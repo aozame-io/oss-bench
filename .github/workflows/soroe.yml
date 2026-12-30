@@ -1,0 +1,26 @@
+# Checks the scripts. Results are not measured here: shared runners are too uneven for that.
+name: Soroe
+on:
+  pull_request:
+    paths: [soroe/**, .github/workflows/soroe.yml]
+  push:
+    branches: [main]
+    paths: [soroe/**, .github/workflows/soroe.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: soroe
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
+        with:
+          working_directory: soroe
+      - run: bun install --frozen-lockfile
+      - run: mise run check

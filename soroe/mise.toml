@@ -1,0 +1,12 @@
+# 入口はすべて `mise run <タスク>`。版は必ず明示する。
+[tools]
+bun = "1.5.0"
+node = "22.24.0"
+
+[tasks.check]
+description = "型と、集計の試験"
+run = ["bunx tsc --noEmit", "bun test lib"]
+
+[tasks."bench:catalog"]
+description = "部品カタログのツールを比べる（引数: 組の名前。例 react-plain）"
+run = "bun component-catalog/run.ts"

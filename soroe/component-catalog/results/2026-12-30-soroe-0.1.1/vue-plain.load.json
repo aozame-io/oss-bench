@@ -1,0 +1,44 @@
+{
+  "soroe": {
+    "first_story_ms": {
+      "median": 777,
+      "min": 777,
+      "max": 781.2,
+      "samples": [
+        781.2,
+        777,
+        777
+      ]
+    },
+    "gzip_bytes": 489076,
+    "requests": 12
+  },
+  "storybook": {
+    "first_story_ms": {
+      "median": 1864.8,
+      "min": 1844.9,
+      "max": 1882.2,
+      "samples": [
+        1882.2,
+        1864.8,
+        1844.9
+      ]
+    },
+    "gzip_bytes": 1414111,
+    "requests": 61
+  },
+  "histoire": {
+    "first_story_ms": {
+      "median": 2737.3,
+      "min": 2683.1,
+      "max": 2778.5,
+      "samples": [
+        2683.1,
+        2778.5,
+        2737.3
+      ]
+    },
+    "gzip_bytes": 7503459,
+    "requests": 92
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "soroe": {
+    "first_story_ms": {
+      "median": 920.7,
+      "min": 886.7,
+      "max": 937.7,
+      "samples": [
+        937.7,
+        920.7,
+        886.7
+      ]
+    },
+    "gzip_bytes": 580647,
+    "requests": 15
+  },
+  "storybook": {
+    "first_story_ms": {
+      "median": 2120.7,
+      "min": 2095.9,
+      "max": 2190.1,
+      "samples": [
+        2120.7,
+        2190.1,
+        2095.9
+      ]
+    },
+    "gzip_bytes": 1866873,
+    "requests": 76
+  }
+}
