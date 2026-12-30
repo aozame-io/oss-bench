@@ -96,8 +96,10 @@ export async function open(
     let text = '';
     // oxlint-disable-next-line no-restricted-syntax -- 書かれるまで待つ
     while (!text.startsWith('{"')) {
-      if (app.exitCode !== null)
-        throw new Error(`${name} closed (${String(app.exitCode)}): ${await wrong}`);
+      if (app.exitCode !== null || app.signalCode !== null)
+        throw new Error(
+          `${name} closed (${String(app.exitCode ?? app.signalCode)}): ${await wrong}`,
+        );
       if (Date.now() > end) throw new Error(`${name} wrote nothing: ${text.slice(0, 80)}`);
       await Bun.sleep(50);
       text = await Bun.file(path)

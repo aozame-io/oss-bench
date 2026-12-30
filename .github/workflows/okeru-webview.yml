@@ -55,6 +55,7 @@ jobs:
         env:
           # 部品を GitHub から取るときに、回数の制限に当たらないように
           GITHUB_TOKEN: ${{ github.token }}
+          XVFB: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
           QUICK: ${{ inputs.quick && '--quick' || '' }}
         run: |
           # shellcheck disable=SC2086 -- 空のときは何も渡さない

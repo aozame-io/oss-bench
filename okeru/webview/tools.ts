@@ -102,6 +102,8 @@ function okeru(name: string, label: string, more: string[] = []): Tool {
 }
 
 const BUNDLES = { darwin: 'app,dmg', win32: 'nsis', linux: 'deb' }[PLATFORM];
+/** 自動更新のプラグインは、設定が無いと開けない。見に行く先は空にする */
+const PLUGINS = { updater: { endpoints: [], pubkey: '' } };
 /** `profile` は Cargo.toml の設定（最も小さくなる公式のおすすめ）から変えるところ */
 function tauri(name: string, label: string, profile: Env, plugins = false): Tool {
   const target = join(OUT, `${name}-target`);
@@ -131,7 +133,7 @@ function tauri(name: string, label: string, profile: Env, plugins = false): Tool
         '--bundles',
         BUNDLES,
         '--config',
-        JSON.stringify({ build }),
+        JSON.stringify({ build, ...(plugins ? { plugins: PLUGINS } : {}) }),
         ...(plugins ? ['--features', 'plugins'] : []),
       ]);
     },
@@ -182,7 +184,7 @@ function electron(): Tool {
     installed: async () => placed('electron', await installer(), app, 'Programs/bench-electron'),
   };
 }
-/** Cargo が何も書かないときの設定。アプリは大きくなるが、作るのは速い */
+/** Cargo が何も書かないときの設定。アプリは大きくなるが、作り直すのは速い */
 const FAST = {
   CARGO_PROFILE_RELEASE_OPT_LEVEL: '3',
   CARGO_PROFILE_RELEASE_STRIP: 'none',
@@ -193,7 +195,7 @@ const FAST = {
 export const TOOLS: Record<string, Tool> = {
   okeru: okeru('okeru', '@okeru/webview'),
   tauri: tauri('tauri', 'Tauri（最も小さくなる設定）', {}),
-  'tauri-fast': tauri('tauri-fast', 'Tauri（ビルドの速い、Cargo の既定の設定）', FAST),
+  'tauri-cargo': tauri('tauri-cargo', 'Tauri（Cargo の既定の設定）', FAST),
   'tauri-plugins': tauri(
     'tauri-plugins',
     'Tauri（okeru に近い機能を公式プラグインで足す）',

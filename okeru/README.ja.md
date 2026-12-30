@@ -62,7 +62,7 @@ mise run compare 前.json 後.json
 それぞれのツールの設定:
 
 - **Tauri（最も小さくなる設定）**: [公式の、小さくするための設定](https://v2.tauri.app/concept/size/)
-- **Tauri（ビルドの速い設定）**: Cargo の既定の設定。大きくなる代わりに、作る時間が短い
+- **Tauri（Cargo の既定の設定）**: 大きくなる代わりに、作り直す時間が短い
 - **Tauri（公式プラグイン入り）**: okeru が最初から持っている機能に近い、公式のプラグイン 15 個とトレイを足したもの。同じ機能ではありません
 - **Electron**: electron-builder の既定の設定
 

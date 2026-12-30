@@ -64,7 +64,7 @@ Each tool makes a desktop app from the same folder of pages. There are two folde
 The settings of the tools:
 
 - **Tauri, smallest**: [the official settings for a small app](https://v2.tauri.app/concept/size/)
-- **Tauri, fast to build**: the defaults of Cargo. The app is larger, and the build takes less time
+- **Tauri with the defaults of Cargo**: the app is larger, and building again takes less time
 - **Tauri with official plugins**: 15 official plugins and the tray, which come close to what okeru has built in. They are not the same features
 - **Electron**: the defaults of electron-builder
 
