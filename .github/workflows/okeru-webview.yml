@@ -3,6 +3,8 @@
 name: "okeru: webview の比較"
 
 on:
+  push:
+    branches: [claude/okeru-try]
   workflow_dispatch:
     inputs:
       quick:
@@ -55,7 +57,7 @@ jobs:
         env:
           # 部品を GitHub から取るときに、回数の制限に当たらないように
           GITHUB_TOKEN: ${{ github.token }}
-          QUICK: ${{ inputs.quick && '--quick' || '' }}
+          QUICK: ${{ '--quick' }}
         run: |
           # shellcheck disable=SC2086 -- 空のときは何も渡さない
           ${XVFB} mise run webview ${QUICK}

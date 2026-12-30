@@ -3,6 +3,8 @@
 name: "okeru: pwa の比較"
 
 on:
+  push:
+    branches: [claude/okeru-try]
   workflow_dispatch:
 
 concurrency:
@@ -33,7 +35,7 @@ jobs:
       - run: bun ci
       - name: 版の決まった Chromium
         run: bunx --bun playwright-core install --with-deps chromium
-      - run: mise run pwa
+      - run: mise run pwa --quick
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: okeru-pwa
