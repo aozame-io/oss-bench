@@ -21,7 +21,7 @@
     "@mantine/core": "9.9.3",
     "@mantine/hooks": "9.9.3",
     "@mui/material": "9.6.0",
-    "@najimu/ui": "0.2.1-alpha.8",
+    "@najimu/ui": "0.2.1-alpha.10",
     "antd": "6.7.5",
     "esbuild": "0.28.2",
     "hono": "5.0.7",
