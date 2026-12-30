@@ -54,7 +54,8 @@ a run fail; only a screen that is not drawn or a step that changes nothing does.
 - The components do not all do the same. A larger one may do more for you: look at what you need, not only at numbers.
 - Changing a row draws the whole list again, as in an app that does not use `memo`. With `memo` around the rows,
   only the changed one would be drawn again.
-- The virtual table of Ant Design is faster than the `DataTable` of Najimu, which always draws all rows. The other
-  libraries can be used with a package for virtual rows too, which is not measured here.
+- With more than 200 rows, the `DataTable` of Najimu draws only the rows near what is in sight, and so does the table
+  of Ant Design with `virtual`. Compare these two with each other, not with the plain `Table`, which draws all rows.
+  The other libraries can be used with a package for virtual rows too, which is not measured here.
 - The Data Grid of MUI is a package of its own, and its MIT version shows at most 100 rows at a time, so it is not in
   the tables with 1,000.
