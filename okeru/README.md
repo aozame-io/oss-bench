@@ -41,10 +41,10 @@ On GitHub, start them by hand from [Actions](https://github.com/aozame-io/oss-be
 - **Pinned versions**: Bun and Rust come from [mise.toml](mise.toml), and the tools with all their dependencies from lockfiles. With another version of Bun, the script does not start.
 - **Taking turns**: no tool is measured several times in a row. They go round one by one, and a different one starts each round.
 - **The first one does not count**: for starting and for building again, the first try, without the caches of the system, is thrown away.
-- **Everything runs twice**: where the two medians are further apart than the spread within one run (the interquartile range) or 1%, whichever is larger, the table says 比べられない (cannot be compared) instead of a number. A difference from okeru counts only where the middle halves do not overlap in either run.
+- **Everything runs twice**: where the two medians are further apart than the spread within one run (the interquartile range) or 1%, whichever is larger, the table says そろわない (did not repeat) and shows both medians instead of one number. Which side is smaller is still stated when every run of one is clear of every run of the other. A difference from okeru counts only where the middle halves do not overlap in either run.
 - **The conditions are kept**: the results hold the computer, the system, its web view, the versions of the tools and every measured value.
 
-The web view comes with the system and changes with it, so it cannot be pinned. To compare the results of two days, this shows what differs in the conditions, and whether the numbers agree:
+The web view comes with the system and changes with it, so it cannot be pinned. To compare the results of two days, this shows what differs in the conditions, whether the numbers agree, and whether okeru is still on the same side of each tool:
 
 ```sh
 mise run compare before.json after.json
@@ -64,9 +64,11 @@ Each tool makes a desktop app from the same folder of pages. There are two folde
 The settings of the tools:
 
 - **Tauri, smallest**: [the official settings for a small app](https://v2.tauri.app/concept/size/)
-- **Tauri, fast to build**: the defaults of Cargo. The app is larger, and the build takes less time
+- **Tauri with the defaults of Cargo**: the app is larger, and building again takes less time
 - **Tauri with official plugins**: 15 official plugins and the tray, which come close to what okeru has built in. They are not the same features
 - **Electron**: the defaults of electron-builder
+
+To compare with an earlier version of okeru, name it in `webview/apps/okeru-before` and run `mise run webview --tools okeru,okeru-before`.
 
 All of them make apps only for the kind of processor they run on. While you work on the pages, all three show a change without a new build. The time to build again is that of the files to hand out.
 

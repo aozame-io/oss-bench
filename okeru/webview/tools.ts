@@ -67,11 +67,12 @@ async function placed(
   return sizeOf(to);
 }
 
-function okeru(): Tool {
-  const app = join(OUT, 'okeru');
-  const installers = join(OUT, 'okeru-installer');
-  const cwd = join(APPS, 'okeru');
-  const id = 'io.example.benchokeru';
+/** `name` は apps の中のフォルダー。`more` は、その版にだけ要る指定 */
+function okeru(name: string, label: string, more: string[] = []): Tool {
+  const app = join(OUT, name);
+  const installers = join(OUT, `${name}-installer`);
+  const cwd = join(APPS, name);
+  const id = `io.example.bench${name.replace('-', '')}`;
   const cli = [process.execPath, join(cwd, 'node_modules/@okeru/webview/dist/cli.js')];
   /** できたアプリ。Mac では .app、ほかではプログラム */
   let packed = '';
@@ -87,20 +88,22 @@ function okeru(): Tool {
     };
   };
   return {
-    label: '@okeru/webview',
+    label,
     build: async (from) => {
-      const args = ['--id', id, '--app-version', '1.0.0', '--out', app];
+      const args = ['--id', id, '--app-version', '1.0.0', '--out', app, ...more];
       const said = await run(cwd, {}, [...cli, from, ...args]);
       packed = said.trim().replace(/ is ready to open$/u, '');
       await run(cwd, {}, [...cli, 'installer', app, '--out', installers]);
     },
     forget: () => remove(app, installers),
     made,
-    installed: async () => placed('okeru', (await made()).installer, packed, join('Programs', id)),
+    installed: async () => placed(name, (await made()).installer, packed, join('Programs', id)),
   };
 }
 
 const BUNDLES = { darwin: 'app,dmg', win32: 'nsis', linux: 'deb' }[PLATFORM];
+/** 自動更新のプラグインは、設定が無いと開けない。見に行く先は空にする */
+const PLUGINS = { updater: { endpoints: [], pubkey: '' } };
 /** `profile` は Cargo.toml の設定（最も小さくなる公式のおすすめ）から変えるところ */
 function tauri(name: string, label: string, profile: Env, plugins = false): Tool {
   const target = join(OUT, `${name}-target`);
@@ -130,7 +133,7 @@ function tauri(name: string, label: string, profile: Env, plugins = false): Tool
         '--bundles',
         BUNDLES,
         '--config',
-        JSON.stringify({ build }),
+        JSON.stringify({ build, ...(plugins ? { plugins: PLUGINS } : {}) }),
         ...(plugins ? ['--features', 'plugins'] : []),
       ]);
     },
@@ -181,7 +184,7 @@ function electron(): Tool {
     installed: async () => placed('electron', await installer(), app, 'Programs/bench-electron'),
   };
 }
-/** Cargo が何も書かないときの設定。アプリは大きくなるが、作るのは速い */
+/** Cargo が何も書かないときの設定。アプリは大きくなるが、作り直すのは速い */
 const FAST = {
   CARGO_PROFILE_RELEASE_OPT_LEVEL: '3',
   CARGO_PROFILE_RELEASE_STRIP: 'none',
@@ -190,9 +193,9 @@ const FAST = {
   CARGO_PROFILE_RELEASE_CODEGEN_UNITS: '16',
 };
 export const TOOLS: Record<string, Tool> = {
-  okeru: okeru(),
+  okeru: okeru('okeru', '@okeru/webview'),
   tauri: tauri('tauri', 'Tauri（最も小さくなる設定）', {}),
-  'tauri-fast': tauri('tauri-fast', 'Tauri（ビルドの速い、Cargo の既定の設定）', FAST),
+  'tauri-cargo': tauri('tauri-cargo', 'Tauri（Cargo の既定の設定）', FAST),
   'tauri-plugins': tauri(
     'tauri-plugins',
     'Tauri（okeru に近い機能を公式プラグインで足す）',
@@ -200,6 +203,12 @@ export const TOOLS: Record<string, Tool> = {
     true,
   ),
   electron: electron(),
+  // 前の版と比べたいときに、言われたときだけ測る。0.1 は、言わないと Mac で Intel との両対応になる
+  'okeru-before': okeru(
+    'okeru-before',
+    '@okeru/webview の前の版',
+    PLATFORM === 'darwin' ? ['--mac', 'arm64'] : [],
+  ),
   // create-tauri-app が最初から書く設定。言われたときだけ測る
   'tauri-template': tauri('tauri-template', 'Tauri（create-tauri-app の設定）', {
     CARGO_PROFILE_RELEASE_OPT_LEVEL: '3',

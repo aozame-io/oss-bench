@@ -62,3 +62,10 @@ export function versus(own: Runs, other: Runs): Verdict {
   const [answer = 'unclear'] = answers;
   return answers.size === 1 ? answer : 'unclear';
 }
+/** 数字そのものは回でそろわなくても、順番は言えることがある。どの回の真ん中の半分も、相手のどの回とも重ならないときだけ答える */
+export function order(own: Runs, other: Runs): 'less' | 'more' | undefined {
+  if (own.length < 2 || other.length < 2) return undefined;
+  const answers = new Set(own.flatMap((mine) => other.map((theirs) => once(mine, theirs))));
+  const [answer] = answers;
+  return answers.size === 1 && answer !== 'same' ? answer : undefined;
+}

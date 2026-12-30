@@ -9,6 +9,11 @@ on:
         description: 1 回ずつだけ流して、動くかどうかを見る
         type: boolean
         default: false
+      os:
+        description: 流す OS
+        type: choice
+        options: [all, ubuntu-24.04, windows-2025, macos-15]
+        default: all
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -29,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2025, macos-15]
+        os: ${{ fromJSON(inputs.os == 'all' && '["ubuntu-24.04", "windows-2025", "macos-15"]' || format('["{0}"]', inputs.os)) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -55,6 +60,7 @@ jobs:
         env:
           # 部品を GitHub から取るときに、回数の制限に当たらないように
           GITHUB_TOKEN: ${{ github.token }}
+          XVFB: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
           QUICK: ${{ inputs.quick && '--quick' || '' }}
         run: |
           # shellcheck disable=SC2086 -- 空のときは何も渡さない

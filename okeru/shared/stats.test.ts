@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import { median, quantile, repeats, summarize, versus } from './stats';
+import { median, order, quantile, repeats, summarize, versus } from './stats';
 
 test('中央値と四分位', () => {
   expect(median([3, 1, 2])).toBe(2);
@@ -83,4 +83,27 @@ test('まとめは、全部の値の中央値と、回ごとの中央値を持�
     middles: [2, 3],
     repeats: true,
   });
+});
+test('数字がそろわなくても、どの回どうしでも離れていれば、順番だけは言う', () => {
+  const drifted = [
+    [28, 29, 30],
+    [24, 25, 26],
+  ];
+  const small = [
+    [12, 13, 14],
+    [12, 13, 14],
+  ];
+  expect(versus(small, drifted)).toBe('unclear');
+  expect(order(small, drifted)).toBe('less');
+  expect(order(drifted, small)).toBe('more');
+  // 1 回目の相手とは離れていても、2 回目の相手と重なるなら言わない
+  expect(
+    order(
+      [
+        [20, 21, 22],
+        [25, 26, 27],
+      ],
+      drifted,
+    ),
+  ).toBeUndefined();
 });

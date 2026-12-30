@@ -39,7 +39,7 @@ const METRICS: readonly Metric[] = [
 const { values: given } = parseArgs({
   options: {
     quick: { type: 'boolean', default: false },
-    tools: { type: 'string', default: 'okeru,tauri,tauri-fast,tauri-plugins,electron' },
+    tools: { type: 'string', default: 'okeru,tauri,tauri-cargo,tauri-plugins,electron' },
     runs: { type: 'string' },
     first: { type: 'string' },
     again: { type: 'string' },
@@ -83,6 +83,12 @@ async function versions(): Promise<Record<string, string>> {
     bun: Bun.version,
     rust: (await Bun.$`rustc --version`.cwd(join(OWN, 'apps/tauri')).text()).trim(),
     '@okeru/webview': await versionOf('okeru/node_modules/@okeru/webview'),
+    // 測ったときだけ、前の版も書く
+    ...(names.includes('okeru-before')
+      ? {
+          '@okeru/webview（前の版）': await versionOf('okeru-before/node_modules/@okeru/webview'),
+        }
+      : {}),
     tauri: /name = "tauri"\nversion = "(.*)"/u.exec(cargo)?.[1] ?? '',
     '@tauri-apps/cli': await versionOf('tauri/node_modules/@tauri-apps/cli'),
     electron: await versionOf('electron/node_modules/electron'),
@@ -120,6 +126,11 @@ async function sizes(name: string, what: 'bare' | 'page'): Promise<Values> {
     [`${what}Installed`]: (await tool.installed()) / MB,
   };
 }
+/** 途中で止まっても、そこまでの値が記録に残るように */
+function sofar(samples: Samples): Samples {
+  say(`  ${JSON.stringify(samples)}`);
+  return samples;
+}
 async function once(run: number): Promise<Samples> {
   const step = (text: string): void => {
     say(`${String(run)}/${String(times.runs)} 回目: ${text}`);
@@ -148,14 +159,17 @@ async function once(run: number): Promise<Samples> {
   ) as Record<string, string>;
   const opened = (kind: 'start' | 'memory' | 'files', many: number): Promise<Samples> => {
     step({ start: '開く', memory: 'メモリー', files: 'ファイルの読み書き' }[kind]);
-    return rounds(names, many, 1, (name) => open(name, programs[name] ?? '', kind));
+    return rounds(names, many, 1, (name) => open(name, programs[name] ?? '', kind)).then(sofar);
   };
+  sofar({ ...small, ...again, ...large });
   const start = await opened('start', times.start);
   const memory = await opened('memory', times.memory);
   const files = await opened('files', times.files);
   return { ...first, ...small, ...again, ...large, ...start, ...memory, ...files };
 }
 
+if (process.platform === 'linux' && process.env['DISPLAY'] === undefined)
+  throw new Error('画面がありません。xvfb-run -a mise run webview で流してください');
 const used = await versions();
 const on = await machine();
 say(JSON.stringify({ ...on, ...used, ...times }));
@@ -164,9 +178,13 @@ await Bun.$`${process.execPath} node_modules/@tauri-apps/cli/tauri.js icon ${joi
   .cwd(join(OWN, 'apps/tauri'))
   .quiet();
 await Bun.$`cargo fetch --locked`.cwd(join(OWN, 'apps/tauri')).quiet();
-// NSIS や Electron の部品は、最初に包むときに取ってくる。測る前に 1 回ずつ済ませる
-say('要るものを取ってくる');
-await rounds(names, 1, 0, async (name) => ({ ready: await build(name, bare) }));
+// NSIS や Electron の部品は、最初に包むときに取ってくる。測る前に 1 回ずつ作って、開くところまで済ませる
+say('要るものを取ってきて、1 回ずつ開く');
+await rounds(names, 1, 0, async (name) => {
+  await build(name, page);
+  // 開けないなら、何時間も測る前にここで分かる
+  return open(name, (await toolOf(name).made()).program, 'start');
+});
 
 const runs = await Array.from({ length: times.runs }, (_, at) => at + 1).reduce<Promise<Samples[]>>(
   async (before, run) => [...(await before), await once(run)],

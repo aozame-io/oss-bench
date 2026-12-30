@@ -1,0 +1,8 @@
+{
+  "name": "bench-okeru-before",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@okeru/webview": "0.1.1"
+  }
+}
