@@ -1,0 +1,8 @@
+# oss-bench
+
+Compares the open source projects of [aozame-io](https://github.com/aozame-io) with others that do the same. Each
+folder stands alone, with its own dependencies and its own README.
+
+| Folder             | What it compares                                                              |
+| ------------------ | ----------------------------------------------------------------------------- |
+| [najimu](./najimu) | [Najimu](https://github.com/aozame-io/najimu) with other UI component libraries |
