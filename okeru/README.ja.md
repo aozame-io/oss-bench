@@ -66,6 +66,8 @@ mise run compare 前.json 後.json
 - **Tauri（公式プラグイン入り）**: okeru が最初から持っている機能に近い、公式のプラグイン 15 個とトレイを足したもの。同じ機能ではありません
 - **Electron**: electron-builder の既定の設定
 
+okeru の前の版と比べるときは、`webview/apps/okeru-before` にその版を書いて `mise run webview --tools okeru,okeru-before` とします。
+
 どれも、動いている機械の種類（x64 か arm64）だけのアプリを作ります。Tauri と Electron には開発中にビルドし直さずに画面を直せるモードがあり、okeru にもあります。作り直す時間は、配るファイルを作るときのものです。
 
 ## `@okeru/pwa` で比べていること

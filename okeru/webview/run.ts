@@ -83,6 +83,12 @@ async function versions(): Promise<Record<string, string>> {
     bun: Bun.version,
     rust: (await Bun.$`rustc --version`.cwd(join(OWN, 'apps/tauri')).text()).trim(),
     '@okeru/webview': await versionOf('okeru/node_modules/@okeru/webview'),
+    // 測ったときだけ、前の版も書く
+    ...(names.includes('okeru-before')
+      ? {
+          '@okeru/webview（前の版）': await versionOf('okeru-before/node_modules/@okeru/webview'),
+        }
+      : {}),
     tauri: /name = "tauri"\nversion = "(.*)"/u.exec(cargo)?.[1] ?? '',
     '@tauri-apps/cli': await versionOf('tauri/node_modules/@tauri-apps/cli'),
     electron: await versionOf('electron/node_modules/electron'),

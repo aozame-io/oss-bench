@@ -68,6 +68,8 @@ The settings of the tools:
 - **Tauri with official plugins**: 15 official plugins and the tray, which come close to what okeru has built in. They are not the same features
 - **Electron**: the defaults of electron-builder
 
+To compare with an earlier version of okeru, name it in `webview/apps/okeru-before` and run `mise run webview --tools okeru,okeru-before`.
+
 All of them make apps only for the kind of processor they run on. While you work on the pages, all three show a change without a new build. The time to build again is that of the files to hand out.
 
 ## What is compared for `@okeru/pwa`
