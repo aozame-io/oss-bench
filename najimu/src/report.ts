@@ -136,7 +136,7 @@ ${drawn(results.table, ['show', 'change', 'reverse'])}
 
 ## A table that sorts and chooses by itself
 
-Only the libraries that have one. \`Table virtual\` draws only the rows in sight: that is faster, but the search of the browser and printing do not find the others.
+Only the libraries that have one. \`DataTable\` of Najimu (with more than 200 rows) and \`Table virtual\` draw only the rows near what is in sight: that is faster, but the search of the browser does not find the others. Printing shows all rows of \`DataTable\`, but only those in sight of \`Table virtual\`.
 
 ### 1,000 rows
 

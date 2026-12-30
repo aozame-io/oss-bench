@@ -17,7 +17,7 @@ export const TABLE: Scene = { part: 'PeopleTable', count: 1000, steps: PLAIN };
 
 /** The tables that sort and choose by themselves. The other libraries have none of their own */
 const DATA_PARTS = [
-  { id: 'najimu', part: 'DataTable' },
+  { id: 'najimu', part: 'DataTable', isVirtual: true },
   { id: 'antd', part: 'Table' },
   { id: 'antd', part: 'Table virtual', isVirtual: true },
 ];
