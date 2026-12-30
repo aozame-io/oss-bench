@@ -1,7 +1,7 @@
 /**
  * @okeru/mobile と Capacitor を、Android で比べる: `mise run mobile`。
  *
- *     bun mobile/run.ts [--quick] [--runs 2] [--first 3] [--again 5] [--start 20] [--memory 10]
+ *     bun mobile/run.ts [--quick] [--runs 2] [--first 3] [--again 10] [--start 20] [--memory 10]
  *
  * Android の SDK と、起動したエミュレーター（か、つないだ端末）が要る。配る形のアプリを作り、代わる代わる測る。
  */
@@ -40,7 +40,7 @@ const count = (told: string | undefined, usual: number): number =>
 const times = {
   runs: count(given.runs, 2),
   first: count(given.first, 3),
-  again: count(given.again, 5),
+  again: count(given.again, 10),
   start: count(given.start, 20),
   memory: count(given.memory, 10),
 };

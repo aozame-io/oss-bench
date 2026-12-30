@@ -78,6 +78,8 @@ export function report(result: Result): string {
   ].join('\n\n');
 }
 
+/** 記録に出した生の値の、行の頭 */
+export const RAW = 'raw|';
 /** 生の値を .json に、表を .md に書く。GitHub Actions では、表を実行のページにも出す */
 export async function keep(place: string, result: Result): Promise<void> {
   await mkdir(place, { recursive: true });
@@ -87,5 +89,10 @@ export async function keep(place: string, result: Result): Promise<void> {
   await Bun.write(`${path}.md`, text);
   const summary = process.env['GITHUB_STEP_SUMMARY'];
   if (summary !== undefined) await Bun.write(summary, text);
+  // 成果物は日がたつと消えるので、生の値を記録にも出す。shared/fromLog.ts が読む
+  if (process.env['GITHUB_ACTIONS'] !== undefined)
+    (JSON.stringify(result).match(/.{1,4000}/gu) ?? []).forEach((part) => {
+      console.warn(`${RAW}${part}`);
+    });
   console.warn(`${text}\n${path}.json に生の値、.md に表を書いた`);
 }
