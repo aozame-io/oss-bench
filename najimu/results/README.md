@@ -16,6 +16,8 @@ JS and CSS that the library adds to an app, gzipped, without React, in KB.
 | Chakra UI 3.38.0 | 42.3 | 96.5 |
 | Ant Design 6.7.5 | 51.9 | 141.8 |
 
+esbuild keeps the styles of every component of Najimu, also of those that are not used. With it, the button alone brings 24.8 KB of CSS.
+
 Najimu with each framework that it works with. A whole app with the same 12 kinds, and the framework in it, in KB.
 
 |  | The whole app |

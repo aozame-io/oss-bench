@@ -67,6 +67,7 @@
     "preact": 22.915,
     "hono": 28.68
   },
+  "esbuildCss": 24.767,
   "load": {
     "najimu": {
       "shown": {

@@ -14,6 +14,8 @@ export type Results = {
   libraries: { id: string; name: string; version: string }[];
   sizes: Record<string, Sizes>;
   frameworks: Partial<Record<Framework, number>>;
+  /** `null` when Najimu was left out */
+  esbuildCss: number | null;
   load: Record<string, Load>;
   server: Record<string, Drawn>;
   cards: ManyRow[];
@@ -49,7 +51,7 @@ const STEP_NAMES: Record<Step, string> = {
 };
 
 export function reportOf(results: Results): string {
-  const { libraries, sizes, frameworks, load, server } = results;
+  const { libraries, sizes, frameworks, esbuildCss, load, server } = results;
   const nameOf = (id: string): string => {
     const { name = id, version = '' } = libraries.find((one) => one.id === id) ?? {};
     return `${name} ${version}`.trim();
@@ -83,6 +85,12 @@ ${tableOf(
     return size === undefined ? [] : [[nameOf(id), kb(size.button), kb(size.kinds)]];
   }),
 )}
+
+${
+  esbuildCss === null
+    ? ''
+    : `esbuild keeps the styles of every component of Najimu, also of those that are not used. With it, the button alone brings ${kb(esbuildCss)} KB of CSS.`
+}
 
 Najimu with each framework that it works with. A whole app with the same 12 kinds, and the framework in it, in KB.
 

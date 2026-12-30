@@ -15,7 +15,7 @@ import { LIBRARIES } from './measure/libraries';
 import { measureLoad } from './measure/load';
 import { CARDS, dataScenes, measureMany, TABLE } from './measure/many';
 import { measureServer } from './measure/server';
-import { measureFrameworks, measureSizes } from './measure/sizes';
+import { measureEsbuildCss, measureFrameworks, measureSizes } from './measure/sizes';
 import { reportOf, type Results } from './report';
 
 const ROUNDS = 10;
@@ -44,6 +44,7 @@ const say = (what: string): void => console.error(`${new Date().toISOString()} $
 say('sizes');
 const sizes = await measureSizes(ids);
 const frameworks = ids.includes('najimu') ? await measureFrameworks() : {};
+const esbuildCss = ids.includes('najimu') ? await measureEsbuildCss() : null;
 
 say('build');
 const foldersBy = async (make: (library: (typeof chosen)[number]) => Promise<string>) =>
@@ -95,6 +96,7 @@ const results: Results = {
   ),
   sizes,
   frameworks,
+  esbuildCss,
   load,
   server,
   cards,

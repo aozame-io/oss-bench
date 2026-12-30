@@ -23,6 +23,7 @@
     "@mui/material": "9.6.0",
     "@najimu/ui": "0.2.1-alpha.7",
     "antd": "6.7.5",
+    "esbuild": "0.28.2",
     "hono": "5.0.7",
     "playwright-core": "1.66.1",
     "preact": "11.3.0",

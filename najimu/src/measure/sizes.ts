@@ -14,6 +14,7 @@ import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
+import { build as buildWithEsbuild } from 'esbuild';
 import { build } from 'vite';
 
 import { BUILD, buildKinds, FRAMEWORK_NAMES, ROOT, type Framework } from './build';
@@ -157,6 +158,25 @@ export async function measureSizes(ids: readonly string[]): Promise<Record<strin
     }),
   );
   return Object.fromEntries(rows);
+}
+
+/**
+ * The CSS of an app with only the button of Najimu when esbuild builds it. esbuild keeps the styles of every
+ * component that the package has, so this is more than the sizes above
+ */
+export async function measureEsbuildCss(): Promise<number> {
+  const { outputFiles } = await buildWithEsbuild({
+    stdin: { contents: IMPORTS['najimu']?.button ?? '', resolveDir: ROOT },
+    bundle: true,
+    minify: true,
+    write: false,
+    format: 'esm',
+    outdir: BUILD,
+    external: ['react', 'react-dom', 'react/*'],
+  });
+  const css = outputFiles.find(({ path }) => path.endsWith('.css'));
+  if (css === undefined) throw new Error('esbuild wrote no CSS');
+  return gzipSync(css.contents, { level: 9 }).length / 1000;
 }
 
 /** The whole app with the 12 kinds of Najimu, also with the framework itself */
