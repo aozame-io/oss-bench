@@ -41,7 +41,7 @@ On GitHub, start them by hand from [Actions](https://github.com/aozame-io/oss-be
 - **Pinned versions**: Bun and Rust come from [mise.toml](mise.toml), and the tools with all their dependencies from lockfiles. With another version of Bun, the script does not start.
 - **Taking turns**: no tool is measured several times in a row. They go round one by one, and a different one starts each round.
 - **The first one does not count**: for starting and for building again, the first try, without the caches of the system, is thrown away.
-- **Everything runs twice**: where the two medians are further apart than the spread within one run (the interquartile range) or 1%, whichever is larger, the table says 比べられない (cannot be compared) instead of a number. A difference from okeru counts only where the middle halves do not overlap in either run.
+- **Everything runs twice**: where the two medians are further apart than the spread within one run (the interquartile range) or 1%, whichever is larger, the table says そろわない (did not repeat) and shows both medians instead of one number. Which side is smaller is still stated when every run of one is clear of every run of the other. A difference from okeru counts only where the middle halves do not overlap in either run.
 - **The conditions are kept**: the results hold the computer, the system, its web view, the versions of the tools and every measured value.
 
 The web view comes with the system and changes with it, so it cannot be pinned. To compare the results of two days, this shows what differs in the conditions, and whether the numbers agree:
