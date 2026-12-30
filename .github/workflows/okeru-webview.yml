@@ -1,0 +1,70 @@
+# @okeru/webview と Tauri・Electron の比較。重いので、手で動かしたときだけ流す:
+#   Actions → 「okeru: webview の比較」 → Run workflow
+name: "okeru: webview の比較"
+
+on:
+  workflow_dispatch:
+    inputs:
+      quick:
+        description: 1 回ずつだけ流して、動くかどうかを見る
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: okeru
+
+jobs:
+  compare:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Linux で要るもの（Tauri のビルドと、画面の代わり）
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev librsvg2-dev libayatana-appindicator3-dev xvfb xauth
+          # Chromium（Electron）の守りは、利用者の名前空間が要る
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: NSIS（okeru のインストーラー）
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis --yes --no-progress }
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.13
+          working_directory: okeru
+          cache: false
+      - name: 比べる
+        shell: bash
+        env:
+          # 部品を GitHub から取るときに、回数の制限に当たらないように
+          GITHUB_TOKEN: ${{ github.token }}
+          QUICK: ${{ inputs.quick && '--quick' || '' }}
+        run: |
+          # shellcheck disable=SC2086 -- 空のときは何も渡さない
+          ${XVFB} mise run webview ${QUICK}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: okeru-webview-${{ matrix.os }}
+          path: |
+            okeru/results/webview
+            okeru/webview/out/*-*.json
+            okeru/webview/out/*-*.md
+          if-no-files-found: ignore

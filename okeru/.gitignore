@@ -1,0 +1,10 @@
+node_modules
+out
+*.tsbuildinfo
+pwa/app/src/made
+mobile/apps/okeru/mobile
+mobile/apps/capacitor/android
+mobile/apps/capacitor/capacitor.config.json
+webview/apps/tauri/gen
+webview/apps/tauri/icons
+webview/apps/tauri/target

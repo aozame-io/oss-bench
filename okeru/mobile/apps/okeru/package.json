@@ -1,0 +1,9 @@
+{
+  "name": "bench-mobile-okeru",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@okeru/mobile": "0.2.0-alpha.5"
+  }
+}

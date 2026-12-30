@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Bench</title>
+    <script type="module">
+      const script = Date.now();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          // run.ts が、端末の記録から読む
+          console.log(`bench ${script} ${Date.now()}`);
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <h1>Bench</h1>
+  </body>
+</html>

@@ -6,3 +6,4 @@ folder stands alone, with its own dependencies and its own README.
 | Folder             | What it compares                                                              |
 | ------------------ | ----------------------------------------------------------------------------- |
 | [najimu](./najimu) | [Najimu](https://github.com/aozame-io/najimu) with other UI component libraries |
+| [okeru](./okeru)   | [okeru](https://github.com/aozame-io/okeru) with other tools for desktop apps and PWAs |

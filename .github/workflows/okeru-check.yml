@@ -1,0 +1,35 @@
+# okeru/ を変えた PR で、書き方と、比較のスクリプトが動くかだけを見る。数字は測らない（重い比較は手で動かす）
+name: "okeru: 確かめる"
+
+on:
+  pull_request:
+    paths: [okeru/**, .github/workflows/okeru-*.yml]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: okeru
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.13
+          install_args: bun
+          working_directory: okeru
+          cache: false
+      - run: mise run check
+      - run: bunx --bun playwright-core install --with-deps chromium
+      - run: mise run pwa --quick

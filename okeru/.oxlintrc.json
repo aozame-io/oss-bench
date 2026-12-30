@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+  // 決まりは @aozame/dev-tools（aozame-io のリポジトリで共通）
+  "extends": ["./node_modules/@aozame/dev-tools/oxlint.json"],
+  "options": { "reportUnusedDisableDirectives": "error" },
+  "ignorePatterns": ["**/node_modules", "**/out", "webview/apps/tauri/gen", "mobile/apps/*/*"],
+  // どのファイルも端末で動く。1 つずつ順に測るので、待ちながら回す
+  "rules": {
+    "no-await-in-loop": "off",
+    "node/no-sync": "off",
+    // 読むのは自分たちで書いた JSON と、版を固定した道具だけ
+    "typescript/no-unsafe-type-assertion": "off",
+    "unicorn/no-await-expression-member": "off",
+    // Tauri と Serwist が決めた名前
+    "no-underscore-dangle": ["error", { "allow": ["__TAURI__", "__SW_MANIFEST"] }]
+  }
+}
